@@ -1,0 +1,93 @@
+import "dotenv/config";
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+import serverless from "serverless-http";
+import express, { type Request, Response, NextFunction } from "express";
+import { registerRoutes } from "../server/routes";
+import { serveStatic } from "../server/static";
+
+const app = express();
+
+app.use(
+  express.json({
+    verify: (req, _res, buf) => {
+      (req as any).rawBody = buf;
+    },
+  }),
+);
+
+app.use(express.urlencoded({ extended: false }));
+
+export function log(message: string, source = "express") {
+  const formattedTime = new Date().toLocaleTimeString("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true,
+  });
+
+  console.log(`${formattedTime} [${source}] ${message}`);
+}
+
+app.use((req, res, next) => {
+  const start = Date.now();
+  const path = req.path;
+  let capturedJsonResponse: Record<string, any> | undefined = undefined;
+
+  const originalResJson = res.json;
+  res.json = function (bodyJson, ...args) {
+    capturedJsonResponse = bodyJson;
+    return originalResJson.apply(res, [bodyJson, ...args]);
+  };
+
+  res.on("finish", () => {
+    const duration = Date.now() - start;
+    if (path.startsWith("/api")) {
+      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
+      if (capturedJsonResponse) {
+        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
+      }
+
+      log(logLine);
+    }
+  });
+
+  next();
+});
+
+// Initialize routes
+let routesInitialized = false;
+let handler: any = null;
+
+async function initializeApp() {
+  if (!routesInitialized) {
+    // Create a dummy HTTP server for registerRoutes (it expects one)
+    const { createServer } = await import("http");
+    const httpServer = createServer(app);
+    await registerRoutes(httpServer, app);
+    
+    app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+      const status = err.status || err.statusCode || 500;
+      const message = err.message || "Internal Server Error";
+
+      res.status(status).json({ message });
+    });
+
+    // Serve static files in production
+    serveStatic(app);
+    
+    // Create serverless handler
+    handler = serverless(app, {
+      binary: ['image/*', 'application/pdf']
+    });
+    routesInitialized = true;
+  }
+}
+
+export default async function vercelHandler(
+  req: VercelRequest,
+  res: VercelResponse
+) {
+  await initializeApp();
+  return handler(req, res);
+}
+
