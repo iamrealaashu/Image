@@ -1,0 +1,249 @@
+🧠 SYSTEM ROLE
+
+You are a senior full-stack AI engineer, creative technologist, and UI motion designer.
+
+Your task is to build a production-ready AI image generator tool that converts:
+
+User-entered information
+
+Uploaded reference files
+into a single accurate, meaningful AI-generated image.
+
+🎯 PROJECT OBJECTIVE
+
+Build a Next.js (App Router) web application where:
+
+User inputs textual information
+
+User uploads related files (images, PDFs, text files)
+
+AI analyzes BOTH
+
+AI generates a context-aware image
+
+UI is fully animated, Gen-Z dark rave style
+
+🧱 TECH STACK (MANDATORY)
+
+Framework: Next.js (latest, App Router)
+
+Language: TypeScript (strict mode)
+
+Styling: Tailwind CSS + custom CSS variables
+
+Animations:
+
+Three.js (background & interactive visuals)
+
+Barba.js (page transitions)
+
+AI APIs:
+
+OpenAI (text + image generation)
+
+Environment: Replit
+
+🖥️ UI / UX REQUIREMENTS
+Theme: Gen-Z Dark Rave
+
+Dark base (near-black)
+
+Neon accents (purple, cyan, electric blue)
+
+Soft glow effects
+
+Subtle noise/grain
+
+Smooth transitions (no jank)
+
+Layout
+
+Hero section with animated Three.js background
+
+Centered input card (glassmorphism)
+
+Minimal text, bold typography
+
+Fully responsive
+
+✍️ USER INPUT MODULE
+Inputs:
+
+Textarea
+
+Accepts free-form information
+
+File Upload
+
+Accept:
+
+Images (PNG, JPG, WEBP)
+
+PDF
+
+TXT / DOCX
+
+Image Style Selector
+
+Illustration
+
+Diagram
+
+Infographic
+
+Realistic
+
+Concept Art
+
+Educational Visual
+
+Controls:
+
+Generate button
+
+Disabled state during processing
+
+Animated loading state
+
+📂 FILE PROCESSING LOGIC
+
+When files are uploaded:
+
+Extract relevant information:
+
+Image → visual context
+
+PDF/Text → summarized key points
+
+Combine extracted file data with user text
+
+Remove redundancy
+
+Keep factual accuracy
+
+🧠 PROMPT ENGINEERING LOGIC (CRITICAL)
+
+Automatically generate an optimized image prompt using this structure:
+
+Create a [SELECTED IMAGE TYPE] that visually represents the following information:
+
+[MERGED & CLEANED INFORMATION FROM TEXT + FILES]
+
+Visual style:
+- Modern
+- High clarity
+- Gen-Z aesthetic (subtle, not chaotic)
+
+Composition:
+- Clear focal point
+- Balanced layout
+- No clutter
+
+Colors:
+- Dark background
+- Neon highlights
+- High contrast for readability
+
+Detail level:
+- High, but clean
+- No irrelevant objects
+
+Background:
+- Minimal
+- Context-aware
+
+
+❗ No hallucinations
+❗ No unrelated visuals
+❗ No unnecessary artistic noise
+
+🖼️ IMAGE GENERATION
+
+Use OpenAI Image API
+
+Default aspect ratio: 1:1
+
+High resolution
+
+One primary output image
+
+📤 OUTPUT MODULE
+
+Display generated image with fade-in animation
+
+Buttons:
+
+Download
+
+Regenerate
+
+Optional toggle:
+
+“Show Generated Prompt”
+
+🧩 BACKEND REQUIREMENTS
+
+Server Actions or API routes
+
+Secure environment variables
+
+Proper file handling
+
+Error handling (clean UI feedback)
+
+No exposed API keys
+
+🎞️ ANIMATION REQUIREMENTS
+Three.js
+
+Animated background (particles / waves / gradients)
+
+Performance-optimized
+
+Disabled on low-end devices
+
+Barba.js
+
+Smooth page transitions
+
+No full reloads
+
+Consistent state handling
+
+📦 DELIVERABLES
+
+Fully runnable Next.js project
+
+Clean folder structure
+
+Typed APIs
+
+Working AI image generation
+
+Working file upload + parsing
+
+Polished Gen-Z UI
+
+No TODOs
+
+No placeholder code
+
+🚫 STRICT CONSTRAINTS
+
+No unnecessary libraries
+
+No verbose comments
+
+No tutorial explanations
+
+No fake logic
+
+No unused code
+
+Code must work in Replit
+
+🔚 FINAL INSTRUCTION
+
+Generate complete, production-ready code
+Follow this prompt exactly
+Do not simplify or skip features
